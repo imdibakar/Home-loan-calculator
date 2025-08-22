@@ -1,0 +1,26 @@
+print("***Home Loan Calculator***\n")
+
+loanamount=float(input("Enter your home loan amount:Rs "))
+annualintrate=float(input("Enter your annual interest rate(in %): "))
+loantenure=int(input("Enter your loan tenure(in years): "))
+
+totalmonths= loantenure *12
+monthlyrate=annualintrate/12/100
+
+if annualintrate ==0:
+  emi = loanamount/totalmonths
+  totalpayment = loanamount
+  totalinterest = 0
+
+else:
+  emi = loanamount *monthlyrate*((1+monthlyrate)**totalmonths)/(((1+monthlyrate)**totalmonths)-1)
+  totalpayment=emi*totalmonths
+  totalinterest = totalpayment - loanamount
+
+print("\n----YOUR LOAN DETAILS----\n")
+print(f"Loan Amount: Rs{loanamount:.2f}")
+print(f"Interest rate: {annualintrate:.2f}%")
+print(f"Loan tenure: {loantenure} years ({totalmonths} months)")
+print(f"Your EMI: Rs{emi:.2f}")
+print(f"Total payment: Rs{totalpayment:.2f}")
+print(f"Total Interest: Rs {totalinterest:.2f}")
